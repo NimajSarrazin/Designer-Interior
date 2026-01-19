@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ensure absolute navbar stays in place and doesn't move with scroll */
+nav[class*="absolute"] {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 50 !important;
+}
+
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.7s ease-in-out forwards;
+}
+
+/* Menu item hover effect - CSS only */
+.menu-item-link {
+  line-height: 1.2;
+  display: inline-block;
+}
+
+.menu-item-link .menu-item-text {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-item-link .menu-item-text:first-child {
+  transform: translateY(0);
+}
+
+.menu-item-link .menu-item-text:last-child {
+  transform: translateY(100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.menu-item-link:hover .menu-item-text:first-child {
+  transform: translateY(-100%);
+}
+
+.menu-item-link:hover .menu-item-text:last-child {
+  transform: translateY(0);
+}
+
+
